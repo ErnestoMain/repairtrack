@@ -8,6 +8,7 @@ import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import PlaceholderPage from './pages/PlaceholderPage';
 import LoginPage from './pages/LoginPage';
+import DashboardPage from './pages/DashboardPage';
 
 import './styles/layout.css';
 
@@ -38,12 +39,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route
             path="/dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                description="Resumen general de las reparaciones del taller."
-              />
-            }
+            element={<DashboardPage />}
           />
 
           <Route
