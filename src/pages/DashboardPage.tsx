@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
+import { formatDate } from '../utils/formatters';
 
 import { useRepairs } from '../hooks/useRepairs';
 
@@ -212,13 +213,7 @@ function DashboardPage() {
                   </td>
 
                   <td>
-                    {new Date(
-                      order.createdAt
-                    ).toLocaleDateString('es-MX', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
+                    {formatDate(order.createdAt)}
                   </td>
                 </tr>
               ))}

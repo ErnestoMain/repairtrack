@@ -57,10 +57,25 @@ export interface CreateRepairOrderInput {
   physicalCondition: string;
 }
 
+export interface UpdateRepairOrderInput {
+  technician: string | null;
+  diagnosis: string;
+  estimatedCost: number | null;
+}
+
 export interface RepairContextType {
   orders: RepairOrder[];
 
   createOrder: (
     input: CreateRepairOrderInput
   ) => RepairOrder;
+
+  getOrderById: (
+    id: string
+  ) => RepairOrder | undefined;
+
+  updateOrder: (
+    id: string,
+    input: UpdateRepairOrderInput
+  ) => void;
 }

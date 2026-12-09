@@ -8,6 +8,7 @@ import { mockOrders } from '../data/mockOrders';
 import type {
   RepairOrder,
   CreateRepairOrderInput,
+  UpdateRepairOrderInput,
 } from '../types/repair';
 
 interface RepairProviderProps {
@@ -90,11 +91,43 @@ function RepairProvider({
     return newOrder;
   }
 
+  function getOrderById(
+    id: string
+  ): RepairOrder | undefined {
+    return orders.find(
+        (order) => order.id === id
+    );
+  }
+
+  function updateOrder(
+    id: string,
+    input: UpdateRepairOrderInput
+  ): void {
+    const now = new Date().toISOString();
+
+    setOrders((previousOrders) =>
+        previousOrders.map((order) =>
+        order.id === id
+            ? {
+                ...order,
+                technician:
+                input.technician?.trim() || null,
+                diagnosis: input.diagnosis.trim(),
+                estimatedCost: input.estimatedCost,
+                updatedAt: now,
+            }
+            : order
+        )
+    );
+  }
+
   return (
     <RepairContext.Provider
       value={{
         orders,
         createOrder,
+        getOrderById,
+        updateOrder,
       }}
     >
       {children}

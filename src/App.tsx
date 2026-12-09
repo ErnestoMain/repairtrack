@@ -10,6 +10,8 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import RegisterDevicePage from './pages/RegisterDevicePage';
+import OrdersPage from './pages/OrdersPage';
+import OrderDetailPage from './pages/OrderDetailPage';
 
 import './styles/layout.css';
 
@@ -50,12 +52,12 @@ function App() {
 
           <Route
             path="/orders"
-            element={
-              <PlaceholderPage
-                title="Órdenes de reparación"
-                description="Administra las órdenes de servicio del taller."
-              />
-            }
+            element={<OrdersPage />}
+          />
+
+          <Route
+            path="/orders/:id"
+            element={<OrderDetailPage />}
           />
 
           <Route
