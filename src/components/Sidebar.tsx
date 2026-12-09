@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 
 const navigationItems = [
   {
@@ -33,6 +34,7 @@ const navigationItems = [
 ];
 
 function Sidebar() {
+  const { logout } = useAuth();
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -80,13 +82,14 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <NavLink
-          to="/login"
-          className="navigation-link"
+        <button
+            type="button"
+            className="navigation-link logout-button"
+            onClick={logout}
         >
-          <LogOut size={20} />
-          <span>Cerrar sesión</span>
-        </NavLink>
+            <LogOut size={20} />
+            <span>Cerrar sesión</span>
+        </button>
       </div>
     </aside>
   );

@@ -5,7 +5,9 @@ import {
 } from 'react-router-dom';
 
 import MainLayout from './layouts/MainLayout';
+import ProtectedRoute from './components/ProtectedRoute';
 import PlaceholderPage from './pages/PlaceholderPage';
+import LoginPage from './pages/LoginPage';
 
 import './styles/layout.css';
 
@@ -19,12 +21,7 @@ function App() {
 
       <Route
         path="/login"
-        element={
-          <PlaceholderPage
-            title="Inicio de sesión"
-            description="Accede a RepairTrack."
-          />
-        }
+        element={<LoginPage />}
       />
 
       <Route
@@ -37,46 +34,48 @@ function App() {
         }
       />
 
-      <Route element={<MainLayout />}>
-        <Route
-          path="/dashboard"
-          element={
-            <PlaceholderPage
-              title="Dashboard"
-              description="Resumen general de las reparaciones del taller."
-            />
-          }
-        />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<MainLayout />}>
+          <Route
+            path="/dashboard"
+            element={
+              <PlaceholderPage
+                title="Dashboard"
+                description="Resumen general de las reparaciones del taller."
+              />
+            }
+          />
 
-        <Route
-          path="/devices/new"
-          element={
-            <PlaceholderPage
-              title="Registrar equipo"
-              description="Registra un nuevo dispositivo para reparación."
-            />
-          }
-        />
+          <Route
+            path="/devices/new"
+            element={
+              <PlaceholderPage
+                title="Registrar equipo"
+                description="Registra un nuevo dispositivo para reparación."
+              />
+            }
+          />
 
-        <Route
-          path="/orders"
-          element={
-            <PlaceholderPage
-              title="Órdenes de reparación"
-              description="Administra las órdenes de servicio del taller."
-            />
-          }
-        />
+          <Route
+            path="/orders"
+            element={
+              <PlaceholderPage
+                title="Órdenes de reparación"
+                description="Administra las órdenes de servicio del taller."
+              />
+            }
+          />
 
-        <Route
-          path="/tracking"
-          element={
-            <PlaceholderPage
-              title="Seguimiento"
-              description="Consulta y actualiza el estado de las reparaciones."
-            />
-          }
-        />
+          <Route
+            path="/tracking"
+            element={
+              <PlaceholderPage
+                title="Seguimiento"
+                description="Consulta y actualiza el estado de las reparaciones."
+              />
+            }
+          />
+        </Route>
       </Route>
 
       <Route
