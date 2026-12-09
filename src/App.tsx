@@ -9,6 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import PlaceholderPage from './pages/PlaceholderPage';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
+import RegisterDevicePage from './pages/RegisterDevicePage';
 
 import './styles/layout.css';
 
@@ -44,12 +45,7 @@ function App() {
 
           <Route
             path="/devices/new"
-            element={
-              <PlaceholderPage
-                title="Registrar equipo"
-                description="Registra un nuevo dispositivo para reparación."
-              />
-            }
+            element={<RegisterDevicePage />}
           />
 
           <Route

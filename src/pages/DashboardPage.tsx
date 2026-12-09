@@ -13,7 +13,7 @@ import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
 
-import { mockOrders } from '../data/mockOrders';
+import { useRepairs } from '../hooks/useRepairs';
 
 import {
   repairStatusConfig,
@@ -24,7 +24,7 @@ import '../styles/components.css';
 import '../styles/dashboard.css';
 
 function DashboardPage() {
-  const orders = mockOrders;
+  const { orders } = useRepairs();
 
   const totalOrders = orders.length;
 

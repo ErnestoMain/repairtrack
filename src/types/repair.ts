@@ -43,3 +43,24 @@ export interface RepairOrder {
   updatedAt: string;
   history: StatusHistory[];
 }
+
+export interface CreateRepairOrderInput {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+
+  brand: string;
+  model: string;
+  imei?: string;
+
+  reportedIssue: string;
+  physicalCondition: string;
+}
+
+export interface RepairContextType {
+  orders: RepairOrder[];
+
+  createOrder: (
+    input: CreateRepairOrderInput
+  ) => RepairOrder;
+}

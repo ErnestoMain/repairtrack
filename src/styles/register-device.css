@@ -1,0 +1,149 @@
+/* Registration form */
+
+.register-device-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Registration success */
+
+.registration-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 24px;
+  background-color: #dcfce7;
+  color: var(--color-success);
+  border-radius: 50%;
+}
+
+.registration-success > h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.registration-success > p {
+  max-width: 500px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Repair folio */
+
+.registration-folio {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 28px 0;
+  padding: 24px;
+  background-color: #eff6ff;
+  border: 1px dashed #93c5fd;
+  border-radius: var(--radius-md);
+}
+
+.registration-folio > span {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.registration-folio > strong {
+  color: var(--color-primary);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Registration summary */
+
+.registration-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.registration-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.registration-summary > div > span:first-child {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.registration-summary strong {
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Success actions */
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .registration-success {
+    padding: 24px 18px;
+  }
+
+  .registration-success > h2 {
+    font-size: 20px;
+  }
+
+  .registration-folio > strong {
+    font-size: 28px;
+  }
+
+  .registration-summary {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .success-actions {
+    flex-direction: column;
+  }
+
+  .success-actions > * {
+    width: 100%;
+  }
+}
