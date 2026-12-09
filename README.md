@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# RepairTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Prototipo académico para registrar equipos, administrar órdenes de taller y consultar el avance de una reparación por folio. Usa React, TypeScript, Vite y CSS.
 
-Currently, two official plugins are available:
+## Puesta en marcha
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Con Node.js 22.12 o posterior, ejecuta:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Abre la URL que muestra Vite. Para entrar al taller utiliza **admin@repairtrack.com** y **admin123**.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Demostración
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Inicia sesión y abre el dashboard.
+2. Registra un equipo con datos ficticios. Copia el folio que aparece al confirmar.
+3. Busca el folio en **Órdenes**. Abre el detalle y guarda un técnico, diagnóstico o costo estimado.
+4. Elige **Ver seguimiento** y cambia el estado de **Recibido** a **En diagnóstico**. Agrega una observación interna y comprueba la fecha y el nuevo movimiento. Para probar un retroceso, continúa a **En reparación**, luego a **En pruebas** y vuelve a **En reparación**.
+5. Recarga. Verifica que se conserven la sesión, la orden, el estado y el historial. Ve al dashboard para ver los totales actualizados.
+6. Cierra sesión y abre **Consultar estado de una reparación**. Busca el folio. La pantalla pública muestra el estado y las fechas de los movimientos. Prueba también un folio inexistente y uno con formato inválido.
 
+## Persistencia y alcance
+
+La sesión de demostración y las órdenes se guardan en `localStorage` para el origen actual. La consulta de órdenes nuevas funciona en el mismo navegador y origen donde se registraron. El almacenamiento y el acceso simulado son propios del prototipo académico. Usa datos ficticios. Para reiniciar una demostración, borra los datos del sitio desde el navegador y recarga.
+
+## Verificación
+
+```sh
+npm run lint
+npm run build
 ```
+
+Repite el recorrido de demostración en escritorio y con una ventana de 320–390 px. Comprueba que el historial conserve todos los movimientos al retroceder, que una orden entregada quede cerrada y que la consulta pública omita las observaciones internas y los datos del cliente y del dispositivo.
+
+Para servir la compilación localmente, usa `npm run preview`. Si se hospeda en un sitio estático, configura el servidor para enviar `index.html` al abrir directamente rutas como `/consultation`.

@@ -160,6 +160,11 @@ function OrderDetailContent({
       <PageHeader
         title={`Orden ${order.folio}`}
         description="Consulta y administra los detalles de la reparación."
+        action={
+          <Link to={`/tracking?order=${encodeURIComponent(order.id)}`} className="primary-button">
+            Ver seguimiento
+          </Link>
+        }
       />
 
       {/* Resumen de la orden */}

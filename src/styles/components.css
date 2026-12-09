@@ -290,3 +290,13 @@
     flex: 1;
   }
 }
+
+@media (max-width: 420px) {
+  .form-action-buttons {
+    flex-wrap: wrap;
+  }
+
+  .form-action-buttons > * {
+    flex-basis: 100%;
+  }
+}

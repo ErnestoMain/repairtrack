@@ -70,3 +70,21 @@ export const repairStatusFlow: RepairStatus[] = [
   'ready',
   'delivered',
 ];
+
+const allowedStatusTransitions: Record<RepairStatus, readonly RepairStatus[]> = {
+  received: ['diagnosis'],
+  diagnosis: ['awaiting_authorization', 'repairing', 'ready'],
+  awaiting_authorization: ['diagnosis', 'repairing', 'ready'],
+  repairing: ['diagnosis', 'testing'],
+  testing: ['repairing', 'ready'],
+  ready: ['repairing', 'delivered'],
+  delivered: [],
+};
+
+export function getAllowedStatuses(status: RepairStatus): readonly RepairStatus[] {
+  return allowedStatusTransitions[status];
+}
+
+export function canChangeStatus(current: RepairStatus, next: RepairStatus): boolean {
+  return getAllowedStatuses(current).includes(next);
+}
