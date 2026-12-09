@@ -44,10 +44,11 @@ function AuthProvider({ children }: { children: ReactNode }) {
       return false;
     }
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(DEMO_USER)
-    );
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_USER));
+    } catch {
+      // The simulated sign-in still works during this visit.
+    }
 
     setUser(DEMO_USER);
 
@@ -55,7 +56,11 @@ function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Sign out of the current session even if storage is unavailable.
+    }
     setUser(null);
   }
 
