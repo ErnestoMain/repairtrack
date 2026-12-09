@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { RepairContext } from './repairContext';
 
-import { mockOrders } from '../data/mockOrders';
+import { loadOrders, saveOrders } from '../utils/repairStorage';
+import { canChangeStatus } from '../utils/repairStatus';
 
 import type {
   RepairOrder,
   CreateRepairOrderInput,
   UpdateRepairOrderInput,
+  UpdateRepairStatusInput,
 } from '../types/repair';
 
 interface RepairProviderProps {
@@ -18,12 +20,18 @@ interface RepairProviderProps {
 function RepairProvider({
   children,
 }: RepairProviderProps) {
-  const [orders, setOrders] = useState<RepairOrder[]>(
-    mockOrders
-  );
+  const [orders, setOrders] = useState(loadOrders);
+  const latestOrders = useRef(orders);
+  const [storageWarning, setStorageWarning] = useState(false);
+
+  function commitOrders(nextOrders: RepairOrder[]) {
+    latestOrders.current = nextOrders;
+    setOrders(nextOrders);
+    setStorageWarning(!saveOrders(nextOrders));
+  }
 
   function generateFolio(): string {
-    const folioNumbers = orders.map((order) =>
+    const folioNumbers = latestOrders.current.map((order) =>
       Number(order.folio.replace('RT-', ''))
     );
 
@@ -83,10 +91,7 @@ function RepairProvider({
       ],
     };
 
-    setOrders((previousOrders) => [
-      ...previousOrders,
-      newOrder,
-    ]);
+    commitOrders([...latestOrders.current, newOrder]);
 
     return newOrder;
   }
@@ -105,8 +110,8 @@ function RepairProvider({
   ): void {
     const now = new Date().toISOString();
 
-    setOrders((previousOrders) =>
-        previousOrders.map((order) =>
+    commitOrders(
+        latestOrders.current.map((order) =>
         order.id === id
             ? {
                 ...order,
@@ -121,6 +126,26 @@ function RepairProvider({
     );
   }
 
+  function updateOrderStatus(id: string, input: UpdateRepairStatusInput): boolean {
+    const order = latestOrders.current.find((item) => item.id === id);
+    if (!order || !canChangeStatus(order.status, input.status)) return false;
+
+    const now = new Date().toISOString();
+    const updatedOrder: RepairOrder = {
+      ...order,
+      status: input.status,
+      updatedAt: now,
+      history: [...order.history, {
+        id: crypto.randomUUID(),
+        status: input.status,
+        date: now,
+        notes: input.notes?.trim() || undefined,
+      }],
+    };
+    commitOrders(latestOrders.current.map((item) => item.id === id ? updatedOrder : item));
+    return true;
+  }
+
   return (
     <RepairContext.Provider
       value={{
@@ -128,6 +153,8 @@ function RepairProvider({
         createOrder,
         getOrderById,
         updateOrder,
+        updateOrderStatus,
+        storageWarning,
       }}
     >
       {children}

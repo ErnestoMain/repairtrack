@@ -63,7 +63,14 @@ export interface UpdateRepairOrderInput {
   estimatedCost: number | null;
 }
 
+export interface UpdateRepairStatusInput {
+  status: RepairStatus;
+  notes?: string;
+}
+
 export interface RepairContextType {
+  storageWarning: boolean;
+  updateOrderStatus: (id: string, input: UpdateRepairStatusInput) => boolean;
   orders: RepairOrder[];
 
   createOrder: (

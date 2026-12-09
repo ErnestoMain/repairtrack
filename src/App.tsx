@@ -6,7 +6,8 @@ import {
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/ProtectedRoute';
-import PlaceholderPage from './pages/PlaceholderPage';
+import TrackingPage from './pages/TrackingPage';
+import PublicConsultationPage from './pages/PublicConsultationPage';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import RegisterDevicePage from './pages/RegisterDevicePage';
@@ -30,12 +31,7 @@ function App() {
 
       <Route
         path="/consultation"
-        element={
-          <PlaceholderPage
-            title="Consulta pública"
-            description="Consulta el estado de tu reparación."
-          />
-        }
+        element={<PublicConsultationPage />}
       />
 
       <Route element={<ProtectedRoute />}>
@@ -62,12 +58,7 @@ function App() {
 
           <Route
             path="/tracking"
-            element={
-              <PlaceholderPage
-                title="Seguimiento"
-                description="Consulta y actualiza el estado de las reparaciones."
-              />
-            }
+            element={<TrackingPage />}
           />
         </Route>
       </Route>
